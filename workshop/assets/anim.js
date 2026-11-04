@@ -88,7 +88,7 @@
 
     // =========== ABERTURA DO HERO (o momento de destaque) ===========
     var h1 = $('.hero h1'), words = h1._w;
-    var heroParts = ['.hero-figure img', '.topbar .wrap', '.hero h1', '.hero .chip', '#inscricao'];
+    var heroParts = ['.hero-figure img', '.topbar .wrap', '.hero h1', '.hero .hero-lead', '.hero .chip', '#inscricao'];
     var intro = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
 
     if (move) {
@@ -98,11 +98,12 @@
         .fromTo('.hero-figure img', { autoAlpha: 0, xPercent: 2.5 }, { autoAlpha: 1, xPercent: 0, duration: 1.2 }, 0)
         .fromTo('.topbar .wrap', { autoAlpha: 0, y: -12 }, { autoAlpha: 1, y: 0, duration: .6 }, .05)
         .to(words, { yPercent: 0, duration: .9, stagger: .045 }, .25)
-        .fromTo('.hero .chip', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .6, stagger: .06 }, .8)
-        .fromTo('#inscricao', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .7 }, .95)
+        .fromTo('.hero .hero-lead', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .6 }, .7)
+        .fromTo('.hero .chip', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .6, stagger: .06 }, .85)
+        .fromTo('#inscricao', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .7 }, 1)
         .add(function () {   // libera as camadas depois da entrada (60fps: nada de transform sobrando)
           gsap.set(words, { clearProps: 'transform' });
-          gsap.set(['.topbar .wrap', '.hero .chip', '#inscricao'], { clearProps: 'transform' });
+          gsap.set(['.topbar .wrap', '.hero .hero-lead', '.hero .chip', '#inscricao'], { clearProps: 'transform' });
         });
     } else {
       intro.fromTo(heroParts, { autoAlpha: 0 }, { autoAlpha: 1, duration: .2, stagger: .04 }, 0);

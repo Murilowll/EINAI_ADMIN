@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#001523">
 <meta name="color-scheme" content="light">
-<title>Encontro gratuito com Anderson Avila | Instituto EINAI</title>
-<meta name="description" content="Encontro gratuito com Anderson Avila, do Instituto EINAI. 19 de novembro, às 19h, no Centro Mariápolis Arnold, em São Leopoldo (RS).">
+<title>Workshop gratuito com Anderson Avila | Instituto EINAI</title>
+<meta name="description" content="Workshop gratuito com Anderson Avila, do Instituto EINAI. 19 de novembro, às 19h, no Centro Mariápolis Arnold, em São Leopoldo (RS).">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('anim-off')},4500)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,10 +63,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .hero-inner>*:not(.hero-figure){max-width:620px}
 h1{font-size:clamp(2rem,min(3.5vw,5.4vh),3.05rem);line-height:1.13;letter-spacing:-.005em;text-wrap:balance}
 h1 em{font-style:normal;color:var(--gold)}
+.hero-lead{margin-top:var(--sp-6);font-size:1.12rem;line-height:1.55;color:rgba(255,255,255,.84)}
 .chips{margin-top:var(--sp-8);display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4) var(--sp-6)}
 .chip{display:flex;gap:var(--sp-3);align-items:flex-start}
 .chip svg{flex:none;width:20px;height:20px;color:var(--gold)}
-.chip b{font-weight:600;font-size:.95rem;line-height:1.3;color:#fff}
+.chip b{font-weight:600;font-size:.95rem;line-height:1.3;color:#fff;text-wrap:balance}
 
 /* o Anderson fica no centro do espaço livre ao lado do texto (o texto termina 620px depois da margem do conteúdo).
    0.53 = centro dele na foto; 0.847 = borda direita dele na foto. Nunca passa da borda da tela. */
@@ -170,7 +171,7 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
 /* ---------- MOVIMENTO ---------- */
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
 .wi{display:inline-block}
-.js:not(.anim-off) .hero :is(.topbar .wrap,h1,.chip,#inscricao,.hero-figure img){opacity:0}
+.js:not(.anim-off) .hero :is(.topbar .wrap,h1,.hero-lead,.chip,#inscricao,.hero-figure img){opacity:0}
 .js .rv{opacity:0;transform:translateY(var(--sp-6));transition:opacity .7s ease,transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 .gx .rv{opacity:1;transform:none;transition:none}
@@ -193,9 +194,8 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
   .hero-inner>*:not(.hero-figure){max-width:none}
   /* celular: sem a foto do Anderson no hero. Ordem visual: logo (fora do flex) · título · chips/formulário. */
   .hero-figure{display:none}
-  .hero h1{order:2}
-  .chips{order:3;position:relative;z-index:1}
-  .hero .signup{order:4;position:relative;z-index:1;max-width:none}
+  .chips{position:relative;z-index:1}
+  .hero .signup{position:relative;z-index:1;max-width:none}
   .sticky{display:block}
 }
 @media (max-width:640px){
@@ -250,7 +250,8 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
   </div>
 
   <div class="wrap hero-inner">
-    <h1>O que pesa no fim é saber exatamente <em>o que precisa ser feito</em> e se ver de novo deixando para depois.</h1>
+    <h1>Você sabe exatamente o que precisa fazer, e mesmo assim continua <em>deixando para depois</em>?</h1>
+    <p class="hero-lead">Saber o que fazer é só uma parte do caminho. A outra está no que você sente na hora de agir e no jeito como organiza os seus objetivos, e é isso que vamos abordar nesse workshop.</p>
 
     <figure class="hero-figure">
       <img src="assets/anderson-hero.jpg" alt="Anderson Avila, Head Trainer do Instituto EINAI, sorrindo" width="1200" height="1800" fetchpriority="high">
@@ -258,7 +259,7 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
 
     <div class="chips">
       <div class="chip"><svg aria-hidden="true"><use href="#i-cal"/></svg><b>19&nbsp;de&nbsp;novembro de&nbsp;2026</b></div>
-      <div class="chip"><svg aria-hidden="true"><use href="#i-clock"/></svg><b>Recepção às&nbsp;18h30, encontro às&nbsp;19h</b></div>
+      <div class="chip"><svg aria-hidden="true"><use href="#i-clock"/></svg><b>Recepção às&nbsp;18h30, workshop às&nbsp;19h</b></div>
       <div class="chip"><svg aria-hidden="true"><use href="#i-pin"/></svg><b>Centro Mariápolis Arnold, São&nbsp;Leopoldo&nbsp;(RS)</b></div>
       <div class="chip"><svg aria-hidden="true"><use href="#i-gift"/></svg><b>Gratuito, com 1h30 de duração</b></div>
     </div>
@@ -272,7 +273,7 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
       <p class="err" id="e1" role="alert" aria-live="polite"></p>
       <div class="done" role="status" tabindex="-1">
         <p class="done-title">Tudo certo, seu nome está na lista.</p>
-        <p>19&nbsp;de&nbsp;novembro. Recepção a partir das 18h30 no Centro Mariápolis Arnold, em São&nbsp;Leopoldo. O encontro começa às&nbsp;19h.</p>
+        <p>19&nbsp;de&nbsp;novembro. Recepção a partir das 18h30 no Centro Mariápolis Arnold, em São&nbsp;Leopoldo. O workshop começa às&nbsp;19h.</p>
       </div>
     </div>
   </div>
@@ -284,14 +285,14 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
 <section class="expo">
   <div class="wrap">
     <h2 class="rv">O que acontece depois que você decide mudar?</h2>
-    <p class="rv">Quem decide mudar costuma descobrir rápido que a decisão é só o começo. O que você sente na hora de agir e o jeito como você se comunica valem tanto quanto qualquer plano, e a responsabilidade que você assume por cada passo decide se ele sai do papel. Por isso, nosso encontro conecta todas essas partes e mostra como elas se relacionam na prática.</p>
+    <p class="rv">Quem decide mudar costuma descobrir rápido que a decisão é só o começo. O que você sente na hora de agir e o jeito como você se comunica valem tanto quanto qualquer plano, e a responsabilidade que você assume por cada passo decide se ele sai do papel. Por isso, nosso workshop conecta todas essas partes e mostra como elas se relacionam na prática.</p>
   </div>
 </section>
 
 <!-- ======================= ESSE ENCONTRO É PARA VOCÊ QUE ======================= -->
 <section class="fit">
   <div class="wrap">
-    <div class="head rv"><h2>Esse encontro é para você que:</h2></div>
+    <div class="head rv"><h2>Esse workshop é para você que:</h2></div>
     <ul>
       <li class="rv"><img src="assets/card-adiando.webp" alt="Homem sentado à mesa de trabalho olhando o relógio de pulso" width="1000" height="563" loading="lazy" decoding="async"><span>Sabe que precisa mudar e continua adiando</span></li>
       <li class="rv"><img src="assets/card-clareza.webp" alt="Mulher pensativa, de mãos juntas, olhando ao longe" width="1000" height="563" loading="lazy" decoding="async"><span>Sente falta de clareza para decidir e não sabe por onde começar</span></li>
@@ -307,7 +308,7 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
 <section class="topics">
   <div class="wrap">
     <div class="head rv">
-      <h2>Os seis pilares que vão guiar nosso encontro.</h2>
+      <h2>Os seis pilares que vão guiar nosso workshop.</h2>
     </div>
     <div class="grid">
       <article class="card rv"><span class="ico"><svg aria-hidden="true"><use href="#p-evolucao"/></svg></span><h3>Evolução pessoal</h3><p>Por que evoluir começa numa decisão sua e como dar os primeiros passos nessa direção.</p></article>
@@ -341,11 +342,11 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
   <div class="wrap">
     <h2 class="rv">Perguntas frequentes</h2>
     <div class="list">
-      <details><summary>Preciso conhecer PNL ou ter feito algum curso?</summary><p>Não. O encontro foi pensado pra quem está chegando agora.</p></details>
+      <details><summary>Preciso conhecer PNL ou ter feito algum curso?</summary><p>Não. O workshop foi pensado pra quem está chegando agora.</p></details>
       <details><summary>É gratuito mesmo?</summary><p>Sim, a inscrição e a participação não têm custo.</p></details>
       <details><summary>Posso levar alguém?</summary><p>Pode, sim. Será um prazer receber quem você quiser convidar. É só compartilhar o link desta página, e cada pessoa faz a própria inscrição.</p></details>
       <details><summary>Onde fica?</summary><p>No Centro Mariápolis Arnold, na Av. Theodomiro Porto da Fonseca,&nbsp;3555, bairro Cristo Rei, em São&nbsp;Leopoldo&nbsp;(RS). <a href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Mari%C3%A1polis+Arnold+S%C3%A3o+Leopoldo" target="_blank" rel="noopener">Ver no mapa</a></p></details>
-      <details><summary>Quanto tempo dura?</summary><p>O encontro vai durar uma hora e meia. A recepção abre às&nbsp;18h30, e o encontro começa às&nbsp;19h.</p></details>
+      <details><summary>Quanto tempo dura?</summary><p>O workshop vai durar uma hora e meia. A recepção abre às&nbsp;18h30, e o workshop começa às&nbsp;19h.</p></details>
     </div>
   </div>
 </section>
@@ -354,7 +355,7 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
 <section class="final" id="inscricao-final">
   <div class="wrap">
     <h2 class="rv">Uma noite para olhar para você e para o que deseja construir.</h2>
-    <p class="lead rv">No dia 19&nbsp;de&nbsp;novembro, teremos um encontro dedicado a reflexões e ferramentas que ajudam você a olhar com mais clareza para as próprias escolhas.</p>
+    <p class="lead rv">No dia 19&nbsp;de&nbsp;novembro, teremos um workshop dedicado a reflexões e ferramentas que ajudam você a olhar com mais clareza para as próprias escolhas.</p>
     <div class="signup rv">
       <form class="formbar" novalidate data-signup>
         <div class="field"><input id="n2" name="nome" type="text" autocomplete="name" placeholder=" " required aria-describedby="e2"><label for="n2">Seu nome</label></div>
@@ -364,7 +365,7 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
       <p class="err" id="e2" role="alert" aria-live="polite"></p>
       <div class="done" role="status" tabindex="-1">
         <p class="done-title">Tudo certo, seu nome está na lista.</p>
-        <p>19&nbsp;de&nbsp;novembro. Recepção a partir das 18h30 no Centro Mariápolis Arnold, em São&nbsp;Leopoldo. O encontro começa às&nbsp;19h.</p>
+        <p>19&nbsp;de&nbsp;novembro. Recepção a partir das 18h30 no Centro Mariápolis Arnold, em São&nbsp;Leopoldo. O workshop começa às&nbsp;19h.</p>
       </div>
     </div>
   </div>
@@ -375,7 +376,7 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
 <footer>
   <div class="wrap">
     <div><img src="assets/einai-marca-branca.png" alt="" width="44" height="44"><span>Instituto EINAI</span></div>
-    <span>Encontro gratuito · 19 de Novembro de 2026</span>
+    <span>Workshop gratuito · 19 de Novembro de 2026</span>
   </div>
 </footer>
 
