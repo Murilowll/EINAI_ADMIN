@@ -191,13 +191,8 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
   .hero{min-height:0}
   .hero-inner{padding-bottom:var(--sp-6)}
   .hero-inner>*:not(.hero-figure){max-width:none}
-  /* ordem visual no celular: logo (fora do flex, fica acima) · foto · título · chips/formulário.
-     o título segue antes da foto no DOM (lido primeiro por leitor de tela e buscador); só a ordem visual muda. */
-  .hero-figure{order:1;position:relative;left:auto;right:auto;top:auto;bottom:auto;width:calc(100% + 2*var(--gut));margin:var(--sp-4) calc(-1*var(--gut)) var(--sp-8);height:clamp(330px,92vw,480px);z-index:0}
-  .hero-figure img{object-position:50% 6%;
-    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 14%,#000 62%,transparent 100%); /* taste-skill-ignore */
-    mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 14%,#000 62%,transparent 100%); /* taste-skill-ignore */
-    -webkit-mask-composite:source-in;mask-composite:intersect}
+  /* celular: sem a foto do Anderson no hero. Ordem visual: logo (fora do flex) · título · chips/formulário. */
+  .hero-figure{display:none}
   .hero h1{order:2}
   .chips{order:3;position:relative;z-index:1}
   .hero .signup{order:4;position:relative;z-index:1;max-width:none}
