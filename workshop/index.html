@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#001523">
 <meta name="color-scheme" content="light">
-<title>Workshop gratuito com Anderson Avila | Instituto EINAI</title>
-<meta name="description" content="Workshop gratuito com Anderson Avila, do Instituto EINAI. 19 de novembro, às 19h, no Centro Mariápolis Arnold, em São Leopoldo (RS).">
+<title>Protagonize a sua história | Workshop gratuito com Anderson Avila | Instituto EINAI</title>
+<meta name="description" content="Protagonize a sua história, workshop gratuito com Anderson Avila, do Instituto EINAI. 19 de novembro, às 19h, no Centro Mariápolis Arnold, em São Leopoldo (RS).">
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('anim-off')},4500)</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +61,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .topbar span{font-size:1rem;font-weight:500;color:rgba(255,255,255,.78)}
 .hero-inner{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:var(--sp-2) var(--sp-8)}
 .hero-inner>*:not(.hero-figure){max-width:620px}
+/* hierarquia do hero (tamanho · espaço até o próximo): nome 1.25 a 1.7rem · 16 | título 2 a 3.05rem · 24 | apoio 1.12rem · 32 | itens .95rem · 32 | formulário */
+.hero-name{margin-bottom:var(--sp-4);font-family:var(--serif);font-size:clamp(1.25rem,min(2.2vw,3.4vh),1.7rem);line-height:1.2;letter-spacing:-.005em;color:var(--gold)}
 h1{font-size:clamp(2rem,min(3.5vw,5.4vh),3.05rem);line-height:1.13;letter-spacing:-.005em;text-wrap:balance}
 h1 em{font-style:normal;color:var(--gold)}
 .hero-lead{margin-top:var(--sp-6);font-size:1.12rem;line-height:1.55;color:rgba(255,255,255,.84)}
@@ -171,7 +173,7 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
 /* ---------- MOVIMENTO ---------- */
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
 .wi{display:inline-block}
-.js:not(.anim-off) .hero :is(.topbar .wrap,h1,.hero-lead,.chip,#inscricao,.hero-figure img){opacity:0}
+.js:not(.anim-off) .hero :is(.topbar .wrap,.hero-name,h1,.hero-lead,.chip,#inscricao,.hero-figure img){opacity:0}
 .js .rv{opacity:0;transform:translateY(var(--sp-6));transition:opacity .7s ease,transform .7s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
 .gx .rv{opacity:1;transform:none;transition:none}
@@ -250,6 +252,7 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
   </div>
 
   <div class="wrap hero-inner">
+    <p class="hero-name">Protagonize a sua história</p>
     <h1>Você sabe exatamente o que precisa fazer, e mesmo assim continua <em>deixando para depois</em>?</h1>
     <p class="hero-lead">Saber o que fazer é só uma parte do caminho. A outra está no que você sente na hora de agir e como você lida com isso, e essa será uma das abordagens em nosso Workshop.</p>
 
@@ -384,8 +387,8 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="assets/anim.js?v=ed0f9399"></script>
-<script src="assets/page.js?v=230d88bc"></script>
+<script src="assets/anim.js?v=547ce6cd"></script>
+<script src="assets/page.js?v=d234a337"></script>
 <script type="module" src="assets/crm.js?v=342e208f"></script>
 </body>
 </html>

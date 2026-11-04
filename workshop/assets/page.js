@@ -83,12 +83,12 @@
   }
 })();
 
-// desktop: o topo da cabeça do Anderson fica na altura do topo da primeira linha do título.
-// A altura do título muda com o tamanho da tela, então o enquadramento da foto é calculado, não fixo.
+// desktop: o topo da cabeça do Anderson fica na altura do topo do bloco de texto (o nome do workshop).
+// A altura do texto muda com o tamanho da tela, então o enquadramento da foto é calculado, não fixo.
 (function () {
   var fig = document.querySelector('.hero-figure');
   var img = fig && fig.querySelector('img');
-  var h1 = document.querySelector('.hero h1');
+  var h1 = document.querySelector('.hero .hero-name') || document.querySelector('.hero h1');
   if (!img || !h1) return;
   var HEAD = 0.1356;   // topo da cabeça na foto, como fração da altura dela
   function alinhaCabeca() {
