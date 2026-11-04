@@ -1,33 +1,46 @@
 # -*- coding: utf-8 -*-
 """
-Versiona o CSS pelo hash do conteúdo.
+Versiona CSS e JS pelo hash do conteúdo.
 
-RODAR SEMPRE ANTES DE PUBLICAR, toda vez que assets/css/styles.css mudar:
+RODAR SEMPRE ANTES DE PUBLICAR, toda vez que um destes arquivos mudar:
+  - assets/css/styles.css   (site institucional e páginas de curso)
+  - styleadmin.css          (painel / CRM)
+  - scriptadmin.js          (painel / CRM)
 
     python versionar-css.py
 
-Sem isso, o navegador continua servindo a folha antiga que já guardou —
-o problema clássico de "alterei e não mudou nada no celular".
+Sem isso, o navegador continua servindo o arquivo antigo que já guardou
+(a Hostinger manda guardar CSS e JS por 7 dias) — o problema clássico de
+"alterei e não mudou nada". No painel isso é pior: o admin.html chega novo
+e o scriptadmin.js velho, então aparece aba nova sem nada funcionando nela.
 """
 import glob
 import hashlib
 import io
 import re
 
-CSS = 'assets/css/styles.css'
+# arquivo versionado -> páginas que apontam para ele
+ALVOS = [
+    ('assets/css/styles.css', glob.glob('*.html') + glob.glob('links/*.html')),
+    ('styleadmin.css', ['admin.html']),
+    ('scriptadmin.js', ['admin.html']),
+]
 
-versao = hashlib.md5(io.open(CSS, 'rb').read()).hexdigest()[:8]
-alterados = []
+alterados = set()
+for caminho, paginas in ALVOS:
+    versao = hashlib.md5(io.open(caminho, 'rb').read()).hexdigest()[:8]
+    nome = re.escape(caminho.split('/')[-1])
+    padrao = re.compile(nome + r'\?v=[A-Za-z0-9]+')
+    for arquivo in paginas:
+        # newline='' preserva o fim de linha original (CRLF)
+        texto = io.open(arquivo, encoding='utf-8', newline='').read()
+        novo = padrao.sub(caminho.split('/')[-1] + '?v=' + versao, texto)
+        if novo != texto:
+            io.open(arquivo, 'w', encoding='utf-8', newline='').write(novo)
+            alterados.add(arquivo)
+    print('versao de ' + caminho + ': ' + versao)
 
-for arquivo in glob.glob('*.html') + glob.glob('links/*.html'):
-    texto = io.open(arquivo, encoding='utf-8').read()
-    novo = re.sub(r'styles\.css\?v=[A-Za-z0-9]+', 'styles.css?v=' + versao, texto)
-    if novo != texto:
-        io.open(arquivo, 'w', encoding='utf-8').write(novo)
-        alterados.append(arquivo)
-
-print('versao do CSS: ' + versao)
 if alterados:
-    print('paginas atualizadas: ' + ', '.join(alterados))
+    print('paginas atualizadas: ' + ', '.join(sorted(alterados)))
 else:
     print('nenhuma pagina precisou mudar (ja estavam na versao atual)')
