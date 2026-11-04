@@ -1195,43 +1195,45 @@ window.toggleRedirectInputs = function(courseKey) {
 window.renderSiteSettings = function() {
     const st = window.siteSettings || {};
     if(st['course_ser']) {
-        document.getElementById('site-ser-date').value = st['course_ser'].date || '';
-        document.getElementById('site-ser-loc').value = st['course_ser'].location || '';
-        document.getElementById('site-ser-price').value = ((st['course_ser'].priceCentavos || 0) / 100).toFixed(2);
-        document.getElementById('site-ser-old-price').value = st['course_ser'].oldPriceCentavos ? ((st['course_ser'].oldPriceCentavos || 0) / 100).toFixed(2) : '';
-        document.getElementById('site-ser-promo-timer').checked = !!st['course_ser'].promoTimer;
+        const ser = st['course_ser'];
+        if (document.getElementById('site-ser-date')) document.getElementById('site-ser-date').value = ser.date || '';
+        if (document.getElementById('site-ser-loc')) document.getElementById('site-ser-loc').value = ser.location || '';
+        if (document.getElementById('site-ser-price')) document.getElementById('site-ser-price').value = ser.priceCentavos ? ((ser.priceCentavos || 0) / 100).toFixed(2) : (ser.priceText ? parseFloat(ser.priceText.replace(/\./g, '').replace(',', '.')) : '');
+        if (document.getElementById('site-ser-old-price')) document.getElementById('site-ser-old-price').value = ser.oldPriceCentavos ? ((ser.oldPriceCentavos || 0) / 100).toFixed(2) : '';
+        if (document.getElementById('site-ser-promo-timer')) document.getElementById('site-ser-promo-timer').checked = !!ser.promoTimer;
         
-        document.getElementById('site-ser-installments').value = st['course_ser'].installments || 12;
-        document.getElementById('site-ser-installment-price').value = st['course_ser'].installmentPrice ? st['course_ser'].installmentPrice.toFixed(2) : '';
+        if (document.getElementById('site-ser-installments')) document.getElementById('site-ser-installments').value = ser.installments || 12;
+        if (document.getElementById('site-ser-installment-price')) document.getElementById('site-ser-installment-price').value = ser.installmentPrice ? ser.installmentPrice.toFixed(2) : '';
         
-        const mode = st['course_ser'].checkoutMode || 'transparent';
-        document.getElementById('site-ser-checkout-mode').value = mode;
-        const links = st['course_ser'].redirectLinks || {};
-        document.getElementById('site-ser-link-1x').value = links.link1x || '';
-        document.getElementById('site-ser-link-3x').value = links.link3x || '';
-        document.getElementById('site-ser-link-6x').value = links.link6x || '';
-        document.getElementById('site-ser-link-10x').value = links.link10x || '';
-        document.getElementById('site-ser-link-12x').value = links.link12x || '';
+        const mode = ser.checkoutMode || 'transparent';
+        if (document.getElementById('site-ser-checkout-mode')) document.getElementById('site-ser-checkout-mode').value = mode;
+        const links = ser.redirectLinks || {};
+        if (document.getElementById('site-ser-link-1x')) document.getElementById('site-ser-link-1x').value = links.link1x || '';
+        if (document.getElementById('site-ser-link-3x')) document.getElementById('site-ser-link-3x').value = links.link3x || '';
+        if (document.getElementById('site-ser-link-6x')) document.getElementById('site-ser-link-6x').value = links.link6x || '';
+        if (document.getElementById('site-ser-link-10x')) document.getElementById('site-ser-link-10x').value = links.link10x || '';
+        if (document.getElementById('site-ser-link-12x')) document.getElementById('site-ser-link-12x').value = links.link12x || '';
         window.toggleRedirectInputs('ser');
     }
     if(st['course_pnl']) {
-        document.getElementById('site-pnl-date').value = st['course_pnl'].date || '';
-        document.getElementById('site-pnl-loc').value = st['course_pnl'].location || '';
-        document.getElementById('site-pnl-price').value = ((st['course_pnl'].priceCentavos || 0) / 100).toFixed(2);
-        document.getElementById('site-pnl-old-price').value = st['course_pnl'].oldPriceCentavos ? ((st['course_pnl'].oldPriceCentavos || 0) / 100).toFixed(2) : '';
-        document.getElementById('site-pnl-promo-timer').checked = !!st['course_pnl'].promoTimer;
+        const pnl = st['course_pnl'];
+        if (document.getElementById('site-pnl-date')) document.getElementById('site-pnl-date').value = pnl.date || '';
+        if (document.getElementById('site-pnl-loc')) document.getElementById('site-pnl-loc').value = pnl.location || '';
+        if (document.getElementById('site-pnl-price')) document.getElementById('site-pnl-price').value = pnl.priceCentavos ? ((pnl.priceCentavos || 0) / 100).toFixed(2) : (pnl.priceText ? parseFloat(pnl.priceText.replace(/\./g, '').replace(',', '.')) : '');
+        if (document.getElementById('site-pnl-old-price')) document.getElementById('site-pnl-old-price').value = pnl.oldPriceCentavos ? ((pnl.oldPriceCentavos || 0) / 100).toFixed(2) : '';
+        if (document.getElementById('site-pnl-promo-timer')) document.getElementById('site-pnl-promo-timer').checked = !!pnl.promoTimer;
         
-        document.getElementById('site-pnl-installments').value = st['course_pnl'].installments || 12;
-        document.getElementById('site-pnl-installment-price').value = st['course_pnl'].installmentPrice ? st['course_pnl'].installmentPrice.toFixed(2) : '';
+        if (document.getElementById('site-pnl-installments')) document.getElementById('site-pnl-installments').value = pnl.installments || 12;
+        if (document.getElementById('site-pnl-installment-price')) document.getElementById('site-pnl-installment-price').value = pnl.installmentPrice ? pnl.installmentPrice.toFixed(2) : '';
         
-        const mode = st['course_pnl'].checkoutMode || 'transparent';
-        document.getElementById('site-pnl-checkout-mode').value = mode;
-        const links = st['course_pnl'].redirectLinks || {};
-        document.getElementById('site-pnl-link-1x').value = links.link1x || '';
-        document.getElementById('site-pnl-link-3x').value = links.link3x || '';
-        document.getElementById('site-pnl-link-6x').value = links.link6x || '';
-        document.getElementById('site-pnl-link-10x').value = links.link10x || '';
-        document.getElementById('site-pnl-link-12x').value = links.link12x || '';
+        const mode = pnl.checkoutMode || 'transparent';
+        if (document.getElementById('site-pnl-checkout-mode')) document.getElementById('site-pnl-checkout-mode').value = mode;
+        const links = pnl.redirectLinks || {};
+        if (document.getElementById('site-pnl-link-1x')) document.getElementById('site-pnl-link-1x').value = links.link1x || '';
+        if (document.getElementById('site-pnl-link-3x')) document.getElementById('site-pnl-link-3x').value = links.link3x || '';
+        if (document.getElementById('site-pnl-link-6x')) document.getElementById('site-pnl-link-6x').value = links.link6x || '';
+        if (document.getElementById('site-pnl-link-10x')) document.getElementById('site-pnl-link-10x').value = links.link10x || '';
+        if (document.getElementById('site-pnl-link-12x')) document.getElementById('site-pnl-link-12x').value = links.link12x || '';
         window.toggleRedirectInputs('pnl');
     }
 };
@@ -1240,28 +1242,28 @@ async function saveSiteConfig(courseId, btn, dateId, locId, priceId, oldPriceId,
     const originalText = btn.innerText;
     btn.innerText = 'Salvando...'; btn.disabled = true;
     try {
-        const priceNum = parseFloat(document.getElementById(priceId).value);
-        const oldPriceVal = document.getElementById(oldPriceId).value;
+        const priceNum = parseFloat(document.getElementById(priceId)?.value || 0);
+        const oldPriceVal = document.getElementById(oldPriceId)?.value;
         const oldPriceNum = oldPriceVal ? parseFloat(oldPriceVal) : null;
-        const promoTimer = document.getElementById(promoTimerId).checked;
+        const promoTimer = document.getElementById(promoTimerId)?.checked || false;
         
         const courseKey = courseId === 'course_ser' ? 'ser' : 'pnl';
-        const checkoutMode = document.getElementById(`site-${courseKey}-checkout-mode`).value;
+        const checkoutMode = document.getElementById(`site-${courseKey}-checkout-mode`)?.value || 'transparent';
         const redirectLinks = {
-            link1x: document.getElementById(`site-${courseKey}-link-1x`).value.trim(),
-            link3x: document.getElementById(`site-${courseKey}-link-3x`).value.trim(),
-            link6x: document.getElementById(`site-${courseKey}-link-6x`).value.trim(),
-            link10x: document.getElementById(`site-${courseKey}-link-10x`).value.trim(),
-            link12x: document.getElementById(`site-${courseKey}-link-12x`).value.trim()
+            link1x: document.getElementById(`site-${courseKey}-link-1x`)?.value.trim() || '',
+            link3x: document.getElementById(`site-${courseKey}-link-3x`)?.value.trim() || '',
+            link6x: document.getElementById(`site-${courseKey}-link-6x`)?.value.trim() || '',
+            link10x: document.getElementById(`site-${courseKey}-link-10x`)?.value.trim() || '',
+            link12x: document.getElementById(`site-${courseKey}-link-12x`)?.value.trim() || ''
         };
 
-        const installmentsNum = parseInt(document.getElementById(`site-${courseKey}-installments`).value) || 12;
-        const installmentPriceVal = document.getElementById(`site-${courseKey}-installment-price`).value;
+        const installmentsNum = parseInt(document.getElementById(`site-${courseKey}-installments`)?.value) || 12;
+        const installmentPriceVal = document.getElementById(`site-${courseKey}-installment-price`)?.value;
         const installmentPriceNum = installmentPriceVal ? parseFloat(installmentPriceVal) : null;
 
         const data = {
-            date: document.getElementById(dateId).value,
-            location: document.getElementById(locId).value,
+            date: document.getElementById(dateId)?.value || '',
+            location: document.getElementById(locId)?.value || '',
             priceCentavos: Math.round(priceNum * 100),
             priceText: priceNum.toLocaleString('pt-BR', {minimumFractionDigits: 2}),
             oldPriceCentavos: oldPriceNum ? Math.round(oldPriceNum * 100) : null,
@@ -1273,8 +1275,11 @@ async function saveSiteConfig(courseId, btn, dateId, locId, priceId, oldPriceId,
             installmentPrice: installmentPriceNum
         };
         await setDoc(doc(db, "settings", courseId), data, { merge: true });
+        if (!window.siteSettings) window.siteSettings = {};
+        window.siteSettings[courseId] = data;
         window.showToast("Configurações atualizadas!", "success");
     } catch(e) {
+        console.error("Erro ao salvar site config:", e);
         window.showToast("Erro ao salvar", "error");
     } finally {
         btn.innerText = originalText; btn.disabled = false;
