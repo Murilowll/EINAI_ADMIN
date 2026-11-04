@@ -24,6 +24,9 @@ ALVOS = [
     ('assets/css/styles.css', glob.glob('*.html') + glob.glob('links/*.html')),
     ('styleadmin.css', ['admin.html']),
     ('scriptadmin.js', ['admin.html']),
+    ('workshop/assets/anim.js', ['workshop/index.html']),
+    ('workshop/assets/page.js', ['workshop/index.html']),
+    ('workshop/assets/crm.js', ['workshop/index.html']),
 ]
 
 alterados = set()
