@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#001523">
+<meta name="color-scheme" content="light">
+<title>Encontro gratuito com Anderson Avila | Instituto EINAI</title>
+<meta name="description" content="Encontro gratuito com Anderson Avila, do Instituto EINAI. 19 de novembro, às 19h, no Centro Mariápolis Arnold, em São Leopoldo (RS).">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('anim-off')},4500)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#000d16;
+  --navy:#001523;
+  --navy-700:#0C2836;
+  --blue:#48b4f2;
+  --gold:#ffb703;
+  --gold-soft:#ffd36b;
+  --paper:#F1F4F6;
+  --paper-2:#E2E9EE;
+  --ink:#0d1b26;
+  --ink-soft:#43515b;
+  --maxw:1240px;
+  --gut:clamp(20px,5vw,64px);
+  --serif:"Young Serif",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  /* espaçamento: grade de 4px, poucos degraus.
+     8 e 12 dentro de um item · 16 entre irmãos do mesmo grupo · 24 padding de cartão · 32 entre blocos do hero · 48 do título da seção ao conteúdo · 64+ entre seções */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-6:24px; --sp-8:32px; --sp-12:48px; --sp-16:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-variant-numeric:lining-nums;scroll-behavior:smooth;-webkit-text-size-adjust:100%;accent-color:var(--gold)}
+body{font-family:var(--sans);font-size:17px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{max-width:100%;display:block}
+a{color:inherit}
+button,summary,.btn{touch-action:manipulation}
+::selection{background:var(--gold);color:var(--navy)}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gut)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:var(--sp-3);top:-60px;z-index:100;padding:var(--sp-3) var(--sp-4);border-radius:10px;background:var(--gold);color:var(--navy);font-weight:700;text-decoration:none;transition:top .2s}
+.skip:focus{top:var(--sp-3)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+[id]{scroll-margin-top:24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:#fff;min-height:100svh;display:flex;flex-direction:column}
+/* taste-skill-ignore: a luz âmbar do palco é a composição do hero (fundo e foto numa peça só) */
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;
+  background:
+    radial-gradient(55% 70% at 76% 30%,rgba(255,183,3,.22),transparent 62%), /* taste-skill-ignore */
+    radial-gradient(45% 55% at 100% 100%,rgba(72,180,242,.16),transparent 65%), /* taste-skill-ignore */
+    linear-gradient(100deg,var(--navy-950) 0%,var(--navy) 44%,#07293b 100%)} /* taste-skill-ignore */
+.topbar{padding-block:var(--sp-4)}
+.topbar .wrap{display:flex;align-items:center;gap:var(--sp-4)}
+.topbar img{width:52px;height:52px;object-fit:contain}
+.topbar span{font-size:1rem;font-weight:500;color:rgba(255,255,255,.78)}
+.hero-inner{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:var(--sp-2) var(--sp-8)}
+.hero-inner>*:not(.hero-figure){max-width:620px}
+h1{font-size:clamp(2rem,min(3.5vw,5.4vh),3.05rem);line-height:1.13;letter-spacing:-.005em;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+.chips{margin-top:var(--sp-8);display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4) var(--sp-6)}
+.chip{display:flex;gap:var(--sp-3);align-items:flex-start}
+.chip svg{flex:none;width:20px;height:20px;color:var(--gold)}
+.chip b{font-weight:600;font-size:.95rem;line-height:1.3;color:#fff}
+
+/* o Anderson fica no centro do espaço livre ao lado do texto (o texto termina 620px depois da margem do conteúdo).
+   0.53 = centro dele na foto; 0.847 = borda direita dele na foto. Nunca passa da borda da tela. */
+.hero-figure{--wf:min(58vw,860px);position:absolute;left:min(calc((max(0px,(100% - 1240px)/2) + var(--gut) + 620px + 100%)/2 - .53*var(--wf)),calc(100% - .847*var(--wf)));bottom:0;top:40px;width:var(--wf);z-index:-1;pointer-events:none}
+.hero-figure img{width:100%;height:100%;object-fit:cover;object-position:50% 4%;mix-blend-mode:lighten;filter:saturate(1.02) contrast(1.06) brightness(1.06);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 36%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 13%); /* taste-skill-ignore: máscara da foto */
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 36%,#000 90%,transparent 100%),linear-gradient(180deg,transparent 0,#000 13%); /* taste-skill-ignore */
+  mask-composite:intersect}
+
+/* form: campos um abaixo do outro */
+.signup{position:relative;max-width:460px}
+.hero .signup{margin-top:var(--sp-8)}
+.hero .formbar{padding:0;background:none}
+.formbar{display:grid;grid-template-columns:1fr;gap:var(--sp-4);padding:var(--sp-4);border-radius:22px;background:rgba(0,13,22,.82)}
+.field{position:relative}
+.field input{width:100%;height:60px;padding:22px var(--sp-6) 6px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:1rem;caret-color:var(--gold);color-scheme:dark;transition:border-color .2s,background-color .2s}
+.field label{position:absolute;left:25px;top:50%;transform:translateY(-50%);transform-origin:0 50%;font-size:1rem;color:rgba(255,255,255,.72);pointer-events:none;transition:transform .2s var(--ease),color .2s}
+.field input:focus+label,.field input:not(:placeholder-shown)+label{transform:translateY(calc(-50% - 13px)) scale(.76);color:var(--gold-soft)}
+.field input:focus{outline:3px solid rgba(255,183,3,.45);outline-offset:1px;border-color:var(--gold);background:rgba(255,255,255,.1)}
+.field input[aria-invalid="true"]{border-color:#ff8a7a}
+.field input:-webkit-autofill{-webkit-text-fill-color:#fff;-webkit-box-shadow:0 0 0 60px #0b2a3c inset} /* taste-skill-ignore: trocar o fundo do autofill do navegador */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-3);height:60px;padding:0 var(--sp-6);border:0;border-radius:14px;background:var(--gold);color:#1a1200;font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer;white-space:nowrap;transition:background-color .2s,transform .2s var(--ease)}
+.formbar .btn{width:100%}
+.btn:hover{background:var(--gold-soft);transform:translateY(-2px)}
+.btn:active{transform:scale(.97);background:#f0a900;transition-duration:.08s}
+.btn .spin{display:none;width:18px;height:18px;border:2px solid rgba(26,18,0,.25);border-top-color:#1a1200;border-radius:50%;animation:spin .7s linear infinite}
+.btn[aria-busy="true"]{pointer-events:none;background:var(--gold-soft)}
+.btn[aria-busy="true"] .spin{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.micro{margin-top:var(--sp-3);font-size:.88rem;color:rgba(255,255,255,.74)}
+.err{margin-top:var(--sp-2);font-size:.9rem;color:#ffb3a9}
+.err:empty{margin:0}
+.done{display:none;padding:var(--sp-6) var(--sp-8);border-radius:22px;background:rgba(0,13,22,.84);outline:2px solid var(--gold);outline-offset:-2px}
+.done:focus{outline:2px solid var(--gold)}
+.done-title{font-family:var(--serif);font-size:1.45rem;line-height:1.25;color:var(--gold)}
+.done p:not(.done-title){margin-top:var(--sp-2);color:rgba(255,255,255,.88)}
+.signup.is-done .formbar,.signup.is-done .micro,.signup.is-done .err{display:none}
+.signup.is-done .done{display:block}
+
+/* ---------- SEÇÕES ---------- */
+section{padding-block:clamp(64px,9vw,112px)}
+h2{font-size:clamp(1.85rem,3.5vw,2.9rem);line-height:1.14;letter-spacing:-.005em;text-wrap:balance}
+
+.expo .wrap{max-width:1000px;text-align:center}
+.expo h2{font-size:clamp(1.95rem,4vw,3.2rem);line-height:1.15}
+.expo p{margin:var(--sp-6) auto 0;max-width:720px;color:var(--ink-soft);font-size:1.12rem}
+
+.fit{background:var(--navy-700);color:#fff}
+.fit .head{max-width:720px}
+.fit ul{list-style:none;margin-top:var(--sp-12);display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+.fit li{display:flex;flex-direction:column;overflow:hidden;border-radius:18px;background:rgba(255,255,255,.07);font-size:1.06rem;line-height:1.5;text-align:center}
+.fit li img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:saturate(.92)}
+.fit li span{flex:1;display:flex;align-items:center;justify-content:center;padding:var(--sp-6)}
+
+.topics .head{max-width:680px}
+.grid{margin-top:var(--sp-12);display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
+.card{padding:var(--sp-8) var(--sp-6);border-radius:22px;background:#fff;transition:background-color .3s var(--ease),color .3s var(--ease)}
+.card .ico{display:grid;place-items:center;width:52px;height:52px;margin-bottom:var(--sp-4);border-radius:50%;background:var(--navy);color:var(--gold);transition:background-color .3s var(--ease),color .3s var(--ease)}
+.card .ico svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:1.55rem;line-height:1.25}
+.card p{margin-top:var(--sp-3);color:var(--ink-soft);font-size:1.02rem;transition:color .3s var(--ease)}
+@media (hover:hover){.card:hover{background:var(--navy);color:#fff}.card:hover p{color:rgba(255,255,255,.84)}.card:hover .ico{background:var(--gold);color:var(--navy)}}
+
+.who .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(32px,6vw,80px);align-items:center}
+.stage{position:relative;max-width:400px;width:100%}
+.stage::before{content:"";position:absolute;left:0;right:0;bottom:0;top:20%;border-radius:28px;background:var(--paper-2)}
+.stage img{position:relative;width:100%;height:auto;clip-path:inset(0 0 0 0 round 0 0 28px 28px)}
+.bio .roles{list-style:none;margin-top:var(--sp-6);color:var(--ink-soft);font-size:1.12rem}
+.bio .years{margin-top:var(--sp-6);font-size:1.12rem;font-weight:600;color:var(--ink)}
+
+.faqs{background:var(--paper-2)}
+.faqs .wrap{max-width:820px;text-align:center}
+.faqs .list{margin-top:var(--sp-12);text-align:center}
+details{margin-bottom:var(--sp-4);border-radius:18px;background:#fff;interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height .3s var(--ease),content-visibility .3s allow-discrete}
+details[open]::details-content{height:auto}
+@media (hover:hover){summary:hover{background:var(--paper)}}
+summary{list-style:none;cursor:pointer;position:relative;display:flex;justify-content:center;align-items:center;padding:var(--sp-6) var(--sp-16);font-weight:600;font-size:1.06rem;border-radius:18px;text-align:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:var(--sp-6);top:50%;margin-top:-16px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:1.3rem;line-height:1;transition:transform .3s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 var(--sp-8) var(--sp-6);max-width:620px;margin-inline:auto;color:var(--ink-soft)}
+details p a{color:var(--ink);font-weight:600;text-underline-offset:4px}
+
+.final{background:var(--navy);color:#fff;text-align:center}
+.final .wrap{max-width:960px}
+.final h2{font-size:clamp(1.95rem,4.2vw,3.2rem)}
+.final .lead{margin:var(--sp-4) auto 0;max-width:680px;text-wrap:balance;font-size:1.2rem;color:rgba(255,255,255,.86)}
+.final .signup{margin:var(--sp-12) auto 0;text-align:left}
+.final .formbar{background:var(--navy-700)}
+footer{background:var(--navy-950);color:rgba(255,255,255,.72);padding-block:var(--sp-8);font-size:.92rem}
+footer .wrap{display:flex;gap:var(--sp-4);align-items:center;justify-content:space-between;flex-wrap:wrap}
+footer img{width:44px;height:44px;object-fit:contain}
+footer div{display:flex;gap:var(--sp-4);align-items:center}
+
+.sticky{position:fixed;left:var(--sp-4);right:var(--sp-4);bottom:var(--sp-4);z-index:50;display:none;transform:translateY(140%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
+.sticky.on{transform:none;visibility:visible;transition:transform .35s var(--ease)}
+.sticky .btn{display:grid;place-items:center;width:100%;text-decoration:none;box-shadow:0 12px 32px rgba(0,0,0,.4)} /* taste-skill-ignore: elemento flutuante */
+
+/* ---------- MOVIMENTO ---------- */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.wi{display:inline-block}
+.js:not(.anim-off) .hero :is(.topbar .wrap,h1,.chip,#inscricao,.hero-figure img){opacity:0}
+.js .rv{opacity:0;transform:translateY(var(--sp-6));transition:opacity .7s ease,transform .7s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.gx .rv{opacity:1;transform:none;transition:none}
+
+/* desktop: a barra do logo sai do fluxo e o bloco de texto + formulário centraliza na altura toda do hero */
+@media (min-width:861px){
+  .topbar{position:absolute;top:0;left:0;right:0;z-index:2}
+  .hero-inner{padding-block:calc(var(--sp-16) + var(--sp-8))}
+}
+
+/* ---------- TABLET / CELULAR ---------- */
+@media (max-width:1020px){
+  .who .wrap{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .stage{max-width:420px}
+}
+@media (max-width:860px){
+  .hero{min-height:0}
+  .hero-inner{padding-bottom:var(--sp-6)}
+  .hero-inner>*:not(.hero-figure){max-width:none}
+  .hero-figure{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:calc(100% + 2*var(--gut));margin:var(--sp-4) calc(-1*var(--gut)) calc(-1*var(--sp-8));height:clamp(330px,92vw,480px);z-index:0}
+  .hero-figure img{object-position:50% 6%;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 14%,#000 62%,transparent 100%); /* taste-skill-ignore */
+    mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 82%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 14%,#000 62%,transparent 100%); /* taste-skill-ignore */
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+  .chips{position:relative;z-index:1}
+  .hero .signup{position:relative;z-index:1;max-width:none}
+  .sticky{display:block}
+}
+@media (max-width:640px){
+  body{font-size:16.5px;padding-bottom:calc(var(--sp-16) + var(--sp-6))}
+  .grid,.fit ul{grid-template-columns:1fr}
+  .chips{gap:var(--sp-4)}
+  .chip{gap:var(--sp-2)}
+  .chip svg{width:18px;height:18px}
+  .chip b{font-size:.88rem}
+  summary{padding:var(--sp-4) var(--sp-12);justify-content:center}
+  summary::after{right:var(--sp-3)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .btn:hover,.btn:active{transform:none}
+  .sticky{transform:none;opacity:0;transition:opacity .15s,visibility 0s .15s}
+  .sticky.on{opacity:1;transition:opacity .15s}
+  summary::after,details::details-content{transition:none}
+  .field label{transition:color .15s}
+  .btn .spin{animation-duration:1.6s}
+}
+</style>
+<noscript><style>.js .rv{opacity:1;transform:none}.field label{position:static;transform:none;display:block;margin-bottom:4px}.field input{padding-top:6px}</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#inscricao">Ir para a inscrição</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+  <symbol id="p-evolucao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-9"/><path d="M12 12C12 8 9 5.5 4.5 5.5 4.5 10 7.5 12 12 12Z"/><path d="M12 14.5c0-3.4 2.6-5.8 7-5.8 0 3.8-2.6 5.8-7 5.8Z"/></symbol>
+  <symbol id="p-emocoes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8-4.7-8-10.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 8 2.5c0 5.9-8 10.6-8 10.6Z"/></symbol>
+  <symbol id="p-objetivos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></symbol>
+  <symbol id="p-relacionamentos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c0-3.4 2.6-5.6 6-5.6s6 2.2 6 5.6"/><circle cx="17.2" cy="9.2" r="2.5"/><path d="M16.4 14.1c2.9 0 4.8 1.8 4.8 4.4"/></symbol>
+  <symbol id="p-lideranca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V3.5"/><path d="M5 4.5h12.5l-2.6 4 2.6 4H5"/></symbol>
+  <symbol id="p-procrastinacao" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12"/><path d="M7 3c0 5 4 6 5 9-1 3-5 4-5 9"/><path d="M17 3c0 5-4 6-5 9 1 3 5 4 5 9"/></symbol>
+</svg>
+
+<!-- ======================= HERO ======================= -->
+<header class="hero" id="topo">
+  <div class="topbar">
+    <div class="wrap">
+      <img src="assets/einai-marca-branca.png" alt="" width="52" height="52">
+      <span>Instituto EINAI</span>
+    </div>
+  </div>
+
+  <div class="wrap hero-inner">
+    <h1>O que pesa no fim é saber exatamente <em>o que precisa ser feito</em> e se ver de novo deixando para depois.</h1>
+
+    <figure class="hero-figure">
+      <img src="assets/anderson-hero.jpg" alt="Anderson Avila, Head Trainer do Instituto EINAI, sorrindo" width="1200" height="1800" fetchpriority="high">
+    </figure>
+
+    <div class="chips">
+      <div class="chip"><svg aria-hidden="true"><use href="#i-cal"/></svg><b>19&nbsp;de&nbsp;novembro de&nbsp;2026</b></div>
+      <div class="chip"><svg aria-hidden="true"><use href="#i-clock"/></svg><b>Recepção às&nbsp;18h30, encontro às&nbsp;19h</b></div>
+      <div class="chip"><svg aria-hidden="true"><use href="#i-pin"/></svg><b>Centro Mariápolis Arnold, São&nbsp;Leopoldo&nbsp;(RS)</b></div>
+      <div class="chip"><svg aria-hidden="true"><use href="#i-gift"/></svg><b>Gratuito, com 1h30 de duração</b></div>
+    </div>
+
+    <div class="signup" id="inscricao">
+      <form class="formbar" novalidate data-signup>
+        <div class="field"><input id="n1" name="nome" type="text" autocomplete="name" placeholder=" " required aria-describedby="e1"><label for="n1">Seu nome</label></div>
+        <div class="field"><input id="w1" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" spellcheck="false" placeholder=" " required aria-describedby="e1"><label for="w1">Seu WhatsApp, com DDD</label></div>
+        <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Quero confirmar minha presença</span></button>
+      </form>
+      <p class="err" id="e1" role="alert" aria-live="polite"></p>
+      <div class="done" role="status" tabindex="-1">
+        <p class="done-title">Tudo certo, seu nome está na lista.</p>
+        <p>19&nbsp;de&nbsp;novembro. Recepção a partir das 18h30 no Centro Mariápolis Arnold, em São&nbsp;Leopoldo. O encontro começa às&nbsp;19h.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ======================= DEPOIS DE DECIDIR ======================= -->
+<section class="expo">
+  <div class="wrap">
+    <h2 class="rv">O que acontece depois que você decide mudar?</h2>
+    <p class="rv">Quem decide mudar costuma descobrir rápido que a decisão é só o começo. O que você sente na hora de agir e o jeito como você se comunica valem tanto quanto qualquer plano, e a responsabilidade que você assume por cada passo decide se ele sai do papel. Por isso, nosso encontro conecta todas essas partes e mostra como elas se relacionam na prática.</p>
+  </div>
+</section>
+
+<!-- ======================= ESSE ENCONTRO É PARA VOCÊ QUE ======================= -->
+<section class="fit">
+  <div class="wrap">
+    <div class="head rv"><h2>Esse encontro é para você que:</h2></div>
+    <ul>
+      <li class="rv"><img src="assets/card-adiando.webp" alt="Homem sentado à mesa de trabalho olhando o relógio de pulso" width="1000" height="563" loading="lazy" decoding="async"><span>Sabe que precisa mudar e continua adiando</span></li>
+      <li class="rv"><img src="assets/card-clareza.webp" alt="Mulher pensativa, de mãos juntas, olhando ao longe" width="1000" height="563" loading="lazy" decoding="async"><span>Sente falta de clareza para decidir e não sabe por onde começar</span></li>
+      <li class="rv"><img src="assets/card-evoluir.webp" alt="Mulher de suéter lilás com um caderno e uma caneta, fazendo seus planos" width="1000" height="563" loading="lazy" decoding="async"><span>Quer evoluir por conta própria</span></li>
+      <li class="rv"><img src="assets/card-comunicar.webp" alt="Um homem e uma mulher conversando e sorrindo ao ar livre" width="1000" height="563" loading="lazy" decoding="async"><span>Quer melhorar o jeito de se comunicar consigo mesmo e com as pessoas com quem convive</span></li>
+      <li class="rv"><img src="assets/card-lideranca.webp" alt="Mulher de blazer branco apresentando para uma equipe em uma sala de reunião" width="1000" height="563" loading="lazy" decoding="async"><span>Ocupa ou deseja ocupar posições de liderança</span></li>
+      <li class="rv"><img src="assets/card-emocoes.webp" alt="Mulher de camisa branca, de olhos fechados e com as mãos no peito, em um momento de calma" width="1000" height="563" loading="lazy" decoding="async"><span>Quer aprender a usar as emoções a seu favor</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= O QUE VAMOS CONVERSAR ======================= -->
+<section class="topics">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Os seis pilares que vão guiar nosso encontro.</h2>
+    </div>
+    <div class="grid">
+      <article class="card rv"><span class="ico"><svg aria-hidden="true"><use href="#p-evolucao"/></svg></span><h3>Evolução pessoal</h3><p>Por que evoluir começa numa decisão sua e como dar os primeiros passos nessa direção.</p></article>
+      <article class="card rv"><span class="ico"><svg aria-hidden="true"><use href="#p-emocoes"/></svg></span><h3>Gestão das emoções</h3><p>As quatro emoções básicas, medo, raiva, tristeza e alegria, e como usá-las a seu favor.</p></article>
+      <article class="card rv"><span class="ico"><svg aria-hidden="true"><use href="#p-objetivos"/></svg></span><h3>Realização de objetivos</h3><p>Como transformar o que você quer em um mapa, com etapas para chegar aos seus objetivos.</p></article>
+      <article class="card rv"><span class="ico"><svg aria-hidden="true"><use href="#p-relacionamentos"/></svg></span><h3>Relacionamentos</h3><p>Como você se comunica consigo e com as outras pessoas, e os resultados que essa comunicação gera na sua vida.</p></article>
+      <article class="card rv"><span class="ico"><svg aria-hidden="true"><use href="#p-lideranca"/></svg></span><h3>Liderança</h3><p>Responsabilidade e as principais características de um grande líder.</p></article>
+      <article class="card rv"><span class="ico"><svg aria-hidden="true"><use href="#p-procrastinacao"/></svg></span><h3>Procrastinação</h3><p>Por que a gente adia o que sabe que importa e o que fazer para resolver isso.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= QUEM CONDUZ ======================= -->
+<section class="who">
+  <div class="wrap">
+    <div class="stage rv"><img src="assets/anderson-recorte-3.webp" alt="Anderson Avila de blazer azul-marinho, sorrindo, de braços cruzados" width="800" height="1305" loading="lazy" decoding="async"></div>
+    <div class="bio">
+      <h2 class="rv">Olá, eu sou o Anderson Avila.</h2>
+      <ul class="roles">
+        <li>Head Trainer</li>
+        <li>Trainer Master Practitioner em Programação Neurolinguística</li>
+        <li>Coaching Practitioner</li>
+      </ul>
+      <p class="years">Há mais de 25 anos eu formo pessoas e conduzo treinamentos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= DÚVIDAS RÁPIDAS ======================= -->
+<section class="faqs">
+  <div class="wrap">
+    <h2 class="rv">Perguntas frequentes</h2>
+    <div class="list">
+      <details><summary>Preciso conhecer PNL ou ter feito algum curso?</summary><p>Não. O encontro foi pensado pra quem está chegando agora.</p></details>
+      <details><summary>É gratuito mesmo?</summary><p>Sim, a inscrição e a participação não têm custo.</p></details>
+      <details><summary>Posso levar alguém?</summary><p>Pode, sim. Será um prazer receber quem você quiser convidar. É só compartilhar o link desta página, e cada pessoa faz a própria inscrição.</p></details>
+      <details><summary>Onde fica?</summary><p>No Centro Mariápolis Arnold, na Av. Theodomiro Porto da Fonseca,&nbsp;3555, bairro Cristo Rei, em São&nbsp;Leopoldo&nbsp;(RS). <a href="https://www.google.com/maps/search/?api=1&amp;query=Centro+Mari%C3%A1polis+Arnold+S%C3%A3o+Leopoldo" target="_blank" rel="noopener">Ver no mapa</a></p></details>
+      <details><summary>Quanto tempo dura?</summary><p>O encontro vai durar uma hora e meia. A recepção abre às&nbsp;18h30, e o encontro começa às&nbsp;19h.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= CTA FINAL ======================= -->
+<section class="final" id="inscricao-final">
+  <div class="wrap">
+    <h2 class="rv">Uma noite para olhar para você e para o que deseja construir.</h2>
+    <p class="lead rv">No dia 19&nbsp;de&nbsp;novembro, teremos um encontro dedicado a reflexões e ferramentas que ajudam você a olhar com mais clareza para as próprias escolhas.</p>
+    <div class="signup rv">
+      <form class="formbar" novalidate data-signup>
+        <div class="field"><input id="n2" name="nome" type="text" autocomplete="name" placeholder=" " required aria-describedby="e2"><label for="n2">Seu nome</label></div>
+        <div class="field"><input id="w2" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" spellcheck="false" placeholder=" " required aria-describedby="e2"><label for="w2">Seu WhatsApp, com DDD</label></div>
+        <button class="btn" type="submit"><span class="spin" aria-hidden="true"></span><span class="t">Quero confirmar minha presença</span></button>
+      </form>
+      <p class="err" id="e2" role="alert" aria-live="polite"></p>
+      <div class="done" role="status" tabindex="-1">
+        <p class="done-title">Tudo certo, seu nome está na lista.</p>
+        <p>19&nbsp;de&nbsp;novembro. Recepção a partir das 18h30 no Centro Mariápolis Arnold, em São&nbsp;Leopoldo. O encontro começa às&nbsp;19h.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="assets/einai-marca-branca.png" alt="" width="44" height="44"><span>Instituto EINAI</span></div>
+    <span>Encontro gratuito · 19 de Novembro de 2026</span>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#inscricao" tabindex="-1">Quero confirmar minha presença</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/anim.js"></script>
+<script src="assets/page.js"></script>
+<script type="module" src="assets/crm.js"></script>
+</body>
+</html>

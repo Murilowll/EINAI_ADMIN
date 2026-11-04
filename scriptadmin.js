@@ -32,6 +32,7 @@ const state = {
     deals: [], // Negócios do CRM
     pipelines: [], // Funis/Quadros Kanban
     users: [], // Membros da equipe com acesso
+    workshop: [], // Inscrições vindas da landing page do Workshop
     currentUser: null, // Usuário atualmente logado
     currentPipelineId: null,
     selectedClientId: null,
@@ -216,7 +217,7 @@ function setupRealtimeListeners() {
                 state.currentUser = myRecord;
                 applyPermissions();
             } else if (state.users.length === 0 || auth.currentUser.email === 'admin@einai.com') {
-                state.currentUser = { permissions: ['dashboard-section', 'clientes-section', 'turmas-section', 'crm-section', 'site-section', 'usuarios-section', 'configs-section'] };
+                state.currentUser = { permissions: ['dashboard-section', 'clientes-section', 'turmas-section', 'crm-section', 'workshop-section', 'site-section', 'usuarios-section', 'configs-section'] };
                 applyPermissions();
             } else {
                 window.showToast("Sua conta não possui permissões configuradas.", "error");
@@ -226,6 +227,11 @@ function setupRealtimeListeners() {
         if(document.getElementById('usuarios-section')?.classList.contains('active')) renderUsers();
         checkInitialLoad();
     }, (error) => console.error("Erro Realtime Equipe:", error));
+
+    onSnapshot(collection(db, "workshop_inscricoes"), (snapshot) => {
+        state.workshop = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+        if(document.getElementById('workshop-section')?.classList.contains('active')) renderWorkshop();
+    }, (error) => console.error("Erro Realtime Workshop:", error));
 
     onSnapshot(collection(db, "settings"), (snapshot) => {
         window.siteSettings = {};
@@ -251,7 +257,7 @@ onAuthStateChanged(auth, async (user) => {
                     name: 'Administrador Principal',
                     email: user.email,
                     uid: user.uid,
-                    permissions: ['dashboard-section', 'clientes-section', 'turmas-section', 'crm-section', 'site-section', 'usuarios-section', 'configs-section']
+                    permissions: ['dashboard-section', 'clientes-section', 'turmas-section', 'crm-section', 'workshop-section', 'site-section', 'usuarios-section', 'configs-section']
                 });
             }
         } catch(e) {}
@@ -424,6 +430,7 @@ document.querySelectorAll('.sidebar-nav .nav-item').forEach(link => {
         if(targetId === 'dashboard-section') updateDashboard();
         if(targetId === 'clientes-section') renderClients();
         if(targetId === 'turmas-section') renderClassesList();
+        if(targetId === 'workshop-section') { showWorkshopView('overview'); renderWorkshop(); }
         if(targetId === 'crm-section') renderKanban();
         if(targetId === 'financeiro-section') window.renderFinanceiro();
         if(targetId === 'site-section') window.renderSiteSettings();
@@ -1000,6 +1007,79 @@ window.deleteClient = function() {
     );
 };
 
+// --- WORKSHOP (INSCRIÇÕES DA LANDING PAGE) ---
+// Uma pessoa vale uma vez só: se o mesmo telefone se inscrever de novo, conta a primeira inscrição.
+function escapeHtml(str) {
+    return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+}
+
+function formatPhone(raw) {
+    const d = String(raw ?? '').replace(/D/g, '');
+    if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    return raw || '-';
+}
+
+function getWorkshopPeople() {
+    const byPhone = new Map();
+    [...state.workshop]
+        .sort((a, b) => new Date(a.createdAt || 0) - new Date(b.createdAt || 0))
+        .forEach(p => {
+            const key = String(p.telefone || '').replace(/D/g, '') || p.id;
+            if (!byPhone.has(key)) byPhone.set(key, p);
+        });
+    return [...byPhone.values()];
+}
+
+function showWorkshopView(view) {
+    document.getElementById('workshop-overview').classList.toggle('hidden', view !== 'overview');
+    document.getElementById('workshop-list').classList.toggle('hidden', view !== 'list');
+}
+
+function renderWorkshop() {
+    const people = getWorkshopPeople();
+    document.getElementById('workshop-total').innerText = people.length;
+
+    const term = (document.getElementById('search-workshop')?.value || '').toLowerCase().trim();
+    const termDigits = term.replace(/D/g, '');
+    const tbody = document.getElementById('workshop-tbody');
+    tbody.innerHTML = '';
+
+    const filtered = people
+        .filter(p => !term
+            || (p.nome || '').toLowerCase().includes(term)
+            || (termDigits && String(p.telefone || '').includes(termDigits)))
+        .sort((a, b) => (a.nome || '').localeCompare(b.nome || ''));
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="2" class="text-center text-muted" style="padding: 2rem; cursor: default;">${people.length === 0 ? 'Nenhuma pessoa inscrita ainda.' : 'Nenhuma pessoa encontrada.'}</td></tr>`;
+        return;
+    }
+
+    filtered.forEach(p => {
+        const name = p.nome || 'Sem Nome';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td>
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <div class="avatar" style="background-color: ${window.getAvatarColor(name)};">${escapeHtml(window.getInitials(name))}</div>
+                    <strong>${escapeHtml(name)}</strong>
+                </div>
+            </td>
+            <td>${escapeHtml(formatPhone(p.telefone))}</td>
+        `;
+        tbody.appendChild(tr);
+    });
+}
+
+const workshopCard = document.getElementById('workshop-card-inscritos');
+workshopCard?.addEventListener('click', () => { showWorkshopView('list'); renderWorkshop(); });
+workshopCard?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); workshopCard.click(); }
+});
+document.getElementById('btn-workshop-back')?.addEventListener('click', () => showWorkshopView('overview'));
+document.getElementById('search-workshop')?.addEventListener('input', renderWorkshop);
+
 // --- GESTÃO DE ACESSOS (USUÁRIOS) ---
 window.renderUsers = function() {
     const tbody = document.getElementById('users-tbody');
@@ -1010,6 +1090,7 @@ window.renderUsers = function() {
         'dashboard-section': 'Dashboard',
         'clientes-section': 'Clientes',
         'turmas-section': 'Turmas',
+        'workshop-section': 'Workshop',
         'crm-section': 'CRM',
         'site-section': 'Site & Preços',
         'usuarios-section': 'Acessos',

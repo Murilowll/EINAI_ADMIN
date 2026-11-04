@@ -94,6 +94,11 @@ textarea { resize: vertical; min-height: 80px; }
 /* Dashboard */
 .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
 .summary-card h2 { font-size: 2rem; margin-top: 0.5rem; }
+.summary-card-link { cursor: pointer; }
+.summary-card-link:hover, .summary-card-link:focus-visible { border-color: var(--primary-color); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(13, 148, 136, 0.1); outline: none; }
+.summary-card-more { display: flex; align-items: center; gap: 0.35rem; margin-top: 0.75rem; color: var(--primary-color); font-weight: 600; }
+#workshop-overview .grid-cards { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+#workshop-tbody tr { cursor: default; }
 .dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; }
 .card-title { margin-bottom: 1.5rem; color: var(--text-main); font-size: 1.1rem; font-weight: 600; }
 .chart-container { position: relative; height: 320px; width: 100%; }

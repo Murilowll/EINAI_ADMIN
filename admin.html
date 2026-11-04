@@ -68,7 +68,8 @@
                 <a href="#" data-target="financeiro-section" class="nav-item"><i class="ph ph-currency-dollar"></i> <span>Financeiro</span></a>
                 <a href="#" data-target="clientes-section" class="nav-item"><i class="ph ph-users"></i> <span>Clientes</span></a>
                 <a href="#" data-target="turmas-section" class="nav-item"><i class="ph ph-graduation-cap"></i> <span>Turmas</span></a>
-                
+                <a href="#" data-target="workshop-section" class="nav-item"><i class="ph ph-presentation-chart"></i> <span>Workshop</span></a>
+
                 <div class="sidebar-category">Sistema</div>
                 <div class="nav-dropdown">
                     <a href="#" class="nav-item dropdown-toggle"><i class="ph ph-gear"></i> <span>Configurações</span> <i class="ph ph-caret-down dropdown-arrow" style="margin-left: auto;"></i></a>
@@ -182,6 +183,45 @@
                 </div>
                 <div id="classes-accordion" style="display: flex; flex-direction: column; gap: 1rem;">
                     <!-- Renderizado via JS -->
+                </div>
+            </section>
+
+            <!-- WORKSHOP (INSCRIÇÕES DA LANDING PAGE) -->
+            <section id="workshop-section" class="content-section">
+                <div id="workshop-overview">
+                    <div class="header-between">
+                        <h1>Workshop</h1>
+                    </div>
+                    <div class="grid-cards">
+                        <div id="workshop-card-inscritos" class="card summary-card summary-card-link" role="button" tabindex="0" aria-label="Ver a lista de pessoas inscritas">
+                            <p class="text-muted">Pessoas inscritas</p>
+                            <h2 id="workshop-total">0</h2>
+                            <p class="text-muted summary-card-more">Ver lista <i class="ph ph-arrow-right"></i></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="workshop-list" class="hidden">
+                    <div class="header-between">
+                        <h1>Pessoas inscritas</h1>
+                        <button id="btn-workshop-back" class="btn btn-outline"><i class="ph ph-arrow-left" style="margin-right: 0.5rem;"></i> Voltar</button>
+                    </div>
+                    <div class="card table-container">
+                        <div class="search-bar" style="display: flex; gap: 1rem;">
+                            <input type="text" id="search-workshop" placeholder="Buscar por nome ou telefone..." style="flex: 1;">
+                        </div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Telefone</th>
+                                </tr>
+                            </thead>
+                            <tbody id="workshop-tbody">
+                                <!-- Renderizado via JS -->
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </section>
 
@@ -1210,6 +1250,7 @@
                         <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 400; cursor: pointer;"><input type="checkbox" class="nu-perm" value="turmas-section" style="width: auto; height: auto;"> Turmas</label>
                         <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 400; cursor: pointer;"><input type="checkbox" class="nu-perm" value="crm-section" style="width: auto; height: auto;"> CRM (Vendas)</label>
                         <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 400; cursor: pointer;"><input type="checkbox" class="nu-perm" value="financeiro-section" style="width: auto; height: auto;"> Financeiro</label>
+                        <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 400; cursor: pointer;"><input type="checkbox" class="nu-perm" value="workshop-section" style="width: auto; height: auto;"> Workshop</label>
                         <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 400; cursor: pointer;"><input type="checkbox" class="nu-perm" value="site-section" style="width: auto; height: auto;"> Site & Preços</label>
                         <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 400; cursor: pointer;"><input type="checkbox" class="nu-perm" value="usuarios-section" style="width: auto; height: auto;"> Acessos (Admin)</label>
                         <label style="display: flex; align-items: center; gap: 0.5rem; font-weight: 400; cursor: pointer;"><input type="checkbox" class="nu-perm" value="cartas-section" style="width: auto; height: auto;"> Carta de Confirmação</label>
