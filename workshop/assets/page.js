@@ -105,8 +105,10 @@
     var bruto = (HEAD * rh - alvo) / folga;
     var p = Math.max(0, Math.min(1, bruto));
     img.style.objectPosition = '50% ' + (p * 100).toFixed(2) + '%';
-    // quando a foto já está no limite de cima e a cabeça ainda sobra acima do título, desce a figura inteira
-    fig.style.transform = bruto < 0 ? 'translateY(' + Math.round(-bruto * folga) + 'px)' : '';
+    // quando a foto já está no limite (de cima ou de baixo) e a cabeça ainda não alcança o topo do texto,
+    // desloca a figura inteira: desce se a cabeça sobra acima, sobe se ficou abaixo
+    var sobra = bruto < 0 ? -bruto * folga : bruto > 1 ? -(bruto - 1) * folga : 0;
+    fig.style.transform = sobra ? 'translateY(' + Math.round(sobra) + 'px)' : '';
   }
   window.alinhaCabeca = alinhaCabeca;
   if (img.complete) alinhaCabeca(); else img.addEventListener('load', alinhaCabeca);

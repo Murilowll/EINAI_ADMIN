@@ -61,11 +61,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:400}
 .topbar span{font-size:1rem;font-weight:500;color:rgba(255,255,255,.78)}
 .hero-inner{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:var(--sp-2) var(--sp-8)}
 .hero-inner>*:not(.hero-figure){max-width:620px}
-/* hierarquia do hero (tamanho · espaço até o próximo): nome 1.25 a 1.7rem · 16 | título 2 a 3.05rem · 24 | apoio 1.12rem · 32 | itens .95rem · 32 | formulário */
-.hero-name{margin-bottom:var(--sp-4);font-family:var(--serif);font-size:clamp(1.25rem,min(2.2vw,3.4vh),1.7rem);line-height:1.2;letter-spacing:-.005em;color:var(--gold)}
-h1{font-size:clamp(2rem,min(3.5vw,5.4vh),3.05rem);line-height:1.13;letter-spacing:-.005em;text-wrap:balance}
+/* hierarquia do hero (tamanho · espaço até o próximo): nome 1.9 a 2.7rem serifada branca · 16 | pergunta 1.45 a 1.75rem sem peso grosso · 16 | apoio 1.15rem · 32 | itens .95rem · 32 | formulário */
+.hero-name{margin-bottom:var(--sp-4);font-family:var(--serif);font-size:clamp(1.9rem,min(3.1vw,4.8vh),2.7rem);line-height:1.13;letter-spacing:-.005em;color:#fff;text-wrap:balance}
+h1{font-size:clamp(1.45rem,min(2vw,3.2vh),1.75rem);line-height:1.3;letter-spacing:-.005em;text-wrap:balance}
+.hero h1{font-family:var(--sans);font-weight:500}
 h1 em{font-style:normal;color:var(--gold)}
-.hero-lead{margin-top:var(--sp-6);font-size:1.12rem;line-height:1.55;color:rgba(255,255,255,.84)}
+.hero-lead{margin-top:var(--sp-4);font-size:1.15rem;line-height:1.55;color:rgba(255,255,255,.92)}
 .chips{margin-top:var(--sp-8);display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4) var(--sp-6)}
 .chip{display:flex;gap:var(--sp-3);align-items:flex-start}
 .chip svg{flex:none;width:20px;height:20px;color:var(--gold)}
@@ -388,7 +389,7 @@ footer div{display:flex;gap:var(--sp-4);align-items:center}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="assets/anim.js?v=547ce6cd"></script>
-<script src="assets/page.js?v=d234a337"></script>
+<script src="assets/page.js?v=7ac4bbc5"></script>
 <script type="module" src="assets/crm.js?v=342e208f"></script>
 </body>
 </html>
