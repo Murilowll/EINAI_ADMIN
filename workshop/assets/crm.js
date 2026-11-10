@@ -16,7 +16,7 @@ const app = initializeApp({
 const db = getFirestore(app);
 
 const COLECAO = "workshop_inscricoes";
-const EVENTO = "encontro-2026-11-19";
+const EVENTO = "workshop-2026-11-18";
 
 window.EINAI_CRM = {
   enviar: function (d) {
