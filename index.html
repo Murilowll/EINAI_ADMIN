@@ -59,8 +59,6 @@
                     </li>
                     <li class="nav-item"><a class="nav-link nav-link-hea-topper" href="#treinamentos">Treinamentos</a>
                     </li>
-                    <li class="nav-item"><a class="nav-link nav-link-hea-topper" href="#depoimentos">Depoimentos</a>
-                    </li>
                     <li class="nav-item"><a class="nav-link nav-link-hea-topper" href="#faq">FAQ</a></li>
                 </ul>
                 <a class="btn-einai-primary py-2 px-3" style="font-size: 0.88rem;" role="button"
@@ -301,75 +299,6 @@
         </div>
     </div>
 
-    <!-- ========== DEPOIMENTOS ========== -->
-    <section class="py-5" id="depoimentos">
-        <div class="container">
-            <div class="text-center mb-5 reveal-on-scroll">
-                <h2 class="text-white fw-bold mx-auto" style="font-family: Aboreto, serif; max-width: 760px;">
-                    Experiências reais de quem vivenciou a jornada do Instituto EINAI.</h2>
-            </div>
-
-            <div class="row gy-4 justify-content-center">
-                <div class="col-md-10 col-lg-6 reveal-on-scroll">
-                    <div class="depo-video">
-                        <button class="depo-video-play" type="button" data-vimeo="1216829831"
-                            aria-label="Assistir ao depoimento de Kelly">
-                            <img src="assets/img/depoimentos/kelly.jpg" alt="Depoimento de Kelly" loading="lazy">
-                            <span class="depo-video-icon" aria-hidden="true">
-                                <i class="fa-solid fa-play"></i>
-                            </span>
-                        </button>
-                    </div>
-                </div>
-                <div class="col-md-10 col-lg-6 reveal-on-scroll reveal-delay-1">
-                    <div class="depo-video">
-                        <button class="depo-video-play" type="button" data-vimeo="1216829832"
-                            aria-label="Assistir ao depoimento de Alice">
-                            <img src="assets/img/depoimentos/alice.jpg" alt="Depoimento de Alice" loading="lazy">
-                            <span class="depo-video-icon" aria-hidden="true">
-                                <i class="fa-solid fa-play"></i>
-                            </span>
-                        </button>
-                    </div>
-                </div>
-                <div class="col-md-10 col-lg-6 reveal-on-scroll reveal-delay-2">
-                    <div class="depo-video">
-                        <button class="depo-video-play" type="button" data-vimeo="1216829833"
-                            aria-label="Assistir ao depoimento de Athos">
-                            <img src="assets/img/depoimentos/athos.jpg" alt="Depoimento de Athos" loading="lazy">
-                            <span class="depo-video-icon" aria-hidden="true">
-                                <i class="fa-solid fa-play"></i>
-                            </span>
-                        </button>
-                    </div>
-                </div>
-                <div class="col-md-10 col-lg-6 reveal-on-scroll">
-                    <div class="depo-video">
-                        <button class="depo-video-play" type="button" data-vimeo="1216843748"
-                            aria-label="Assistir ao depoimento de Charless">
-                            <img src="assets/img/depoimentos/charless.jpg" alt="Depoimento de Charless" loading="lazy">
-                            <span class="depo-video-icon" aria-hidden="true">
-                                <i class="fa-solid fa-play"></i>
-                            </span>
-                        </button>
-                    </div>
-                </div>
-                <div class="col-md-10 col-lg-6 reveal-on-scroll reveal-delay-1">
-                    <div class="depo-video">
-                        <button class="depo-video-play" type="button" data-vimeo="1216843682"
-                            aria-label="Assistir ao depoimento de Instituto EINAI">
-                            <img src="assets/img/depoimentos/institucional.jpg" alt="Depoimento de Instituto EINAI"
-                                loading="lazy">
-                            <span class="depo-video-icon" aria-hidden="true">
-                                <i class="fa-solid fa-play"></i>
-                            </span>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- ========== SOBRE O INSTITUTO ========== -->
     <section class="py-5" id="sobre">
         <div class="container">
@@ -554,7 +483,6 @@
                         <li><a href="#"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
                         <li><a href="#diferenciais"><i class="fa-solid fa-chevron-right"></i> Diferenciais</a></li>
                         <li><a href="#treinamentos"><i class="fa-solid fa-chevron-right"></i> Treinamentos</a></li>
-                        <li><a href="#depoimentos"><i class="fa-solid fa-chevron-right"></i> Depoimentos</a></li>
                         <li><a href="#sobre"><i class="fa-solid fa-chevron-right"></i> Sobre Nós</a></li>
                         <li><a href="#faq"><i class="fa-solid fa-chevron-right"></i> FAQ</a></li>
                     </ul>
@@ -680,20 +608,6 @@
                         .forEach(function (card) { card.classList.remove("is-open"); });
                 });
             }
-
-            // Depoimentos: carrega o player do Vimeo só no clique
-            document.querySelectorAll(".depo-video-play").forEach(function (botao) {
-                botao.addEventListener("click", function () {
-                    const id = botao.dataset.vimeo;
-                    const iframe = document.createElement("iframe");
-                    iframe.src = "https://player.vimeo.com/video/" + id +
-                        "?autoplay=1&title=0&byline=0&portrait=0";
-                    iframe.allow = "autoplay; fullscreen; picture-in-picture";
-                    iframe.allowFullscreen = true;
-                    iframe.title = botao.getAttribute("aria-label");
-                    botao.replaceWith(iframe);
-                });
-            });
 
             // Hero: anima o título palavra por palavra
             const heroTitle = document.querySelector(".hero-title-animate");
